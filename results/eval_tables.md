@@ -1,0 +1,24 @@
+model dataset comp    fake_method  frame_auc  video_auc  n_frames  n_videos
+classical_svm_c23.joblib celebdf orig        CelebDF      0.570      0.589       395        50
+classical_svm_c23.joblib celebdf orig            ALL      0.570      0.589       395        50
+classical_svm_c23.joblib    ffpp  c23      Deepfakes      0.708      0.795       393        50
+classical_svm_c23.joblib    ffpp  c23      Face2Face      0.562      0.605       399        50
+classical_svm_c23.joblib    ffpp  c23       FaceSwap      0.555      0.590       398        50
+classical_svm_c23.joblib    ffpp  c23 NeuralTextures      0.511      0.578       394        50
+classical_svm_c23.joblib    ffpp  c23            ALL      0.583      0.643       987       104
+                  model dataset comp    fake_method  frame_auc  video_auc  n_frames  n_videos
+classical_rf_c23.joblib celebdf orig        CelebDF      0.513      0.506       395        50
+classical_rf_c23.joblib celebdf orig            ALL      0.513      0.506       395        50
+classical_rf_c23.joblib    ffpp  c23      Deepfakes      0.687      0.717       393        50
+classical_rf_c23.joblib    ffpp  c23      Face2Face      0.590      0.602       399        50
+classical_rf_c23.joblib    ffpp  c23       FaceSwap      0.524      0.506       398        50
+classical_rf_c23.joblib    ffpp  c23 NeuralTextures      0.490      0.503       394        50
+classical_rf_c23.joblib    ffpp  c23            ALL      0.572      0.590       987       104
+                 model dataset comp    fake_method  frame_auc  video_auc  n_frames  n_videos
+efficientnet_b0_c23.pt celebdf orig        CelebDF      0.602      0.643       395        50
+efficientnet_b0_c23.pt celebdf orig            ALL      0.602      0.643       395        50
+efficientnet_b0_c23.pt    ffpp  c23      Deepfakes      0.545      0.565       393        50
+efficientnet_b0_c23.pt    ffpp  c23      Face2Face      0.542      0.578       399        50
+efficientnet_b0_c23.pt    ffpp  c23       FaceSwap      0.528      0.539       398        50
+efficientnet_b0_c23.pt    ffpp  c23 NeuralTextures      0.502      0.509       394        50
+efficientnet_b0_c23.pt    ffpp  c23            ALL      0.530      0.542       987       104

@@ -4,3 +4,5 @@ data/
 *.joblib
 __pycache__/
 .ipynb_checkpoints/
+selfie.jpg
+test_crop.png

@@ -1,11 +1,11 @@
-import cv2, numpy as np, mediapipe as mp
+import cv2, numpy as np
 
-_det = None
+_casc = None
 def detector():
-    global _det
-    if _det is None:
-        _det = mp.solutions.face_detection.FaceDetection(model_selection=1, min_detection_confidence=0.5)
-    return _det
+    global _casc
+    if _casc is None:
+        _casc = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+    return _casc
 
 def sample_frames(video_path, n=10):
     cap = cv2.VideoCapture(str(video_path))
@@ -23,13 +23,13 @@ def sample_frames(video_path, n=10):
 
 def crop_face(bgr, size=224, margin=1.3):
     h, w = bgr.shape[:2]
-    res = detector().process(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
-    if not res.detections:
+    g = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    dets = detector().detectMultiScale(g, scaleFactor=1.1, minNeighbors=5, minSize=(60, 60))
+    if len(dets) == 0:
         return None
-    det = max(res.detections, key=lambda d: d.score[0])
-    bb = det.location_data.relative_bounding_box
-    cx, cy = (bb.xmin + bb.width / 2) * w, (bb.ymin + bb.height / 2) * h
-    side = max(bb.width * w, bb.height * h) * margin
+    x, y, fw, fh = max(dets, key=lambda d: d[2] * d[3])
+    cx, cy = x + fw / 2, y + fh / 2
+    side = max(fw, fh) * margin
     x0, y0 = int(max(cx - side / 2, 0)), int(max(cy - side / 2, 0))
     x1, y1 = int(min(cx + side / 2, w)), int(min(cy + side / 2, h))
     face = bgr[y0:y1, x0:x1]

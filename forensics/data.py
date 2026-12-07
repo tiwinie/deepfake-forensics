@@ -18,15 +18,16 @@ def split_of(vid_id, official=None):
     return "train" if h < 70 else "val" if h < 85 else "test"
 
 def list_ffpp(root, comp="c23", official=None):
+    """Flat layout: root/original/*.mp4 and root/<Method>/*.mp4 (single compression level)."""
     root, rows = Path(root), []
-    for p in sorted((root / "original_sequences/youtube" / comp / "videos").glob("*.mp4")):
+    for p in sorted((root / "original").glob("*.mp4")):
         rows.append(dict(video_path=str(p), label=0, method="real", video=p.stem,
                          split=split_of(p.stem, official), comp=comp, dataset="ffpp"))
     for m in METHODS:
-        for p in sorted((root / "manipulated_sequences" / m / comp / "videos").glob("*.mp4")):
+        for p in sorted((root / m).glob("*.mp4")):
             a, b = p.stem.split("_")
             sa, sb = split_of(a, official), split_of(b, official)
-            if sa != sb:          # fallback hash split: drop pairs that straddle splits (identity leakage)
+            if sa != sb:   # only happens with the hash fallback: drop pairs that straddle splits
                 continue
             rows.append(dict(video_path=str(p), label=1, method=m, video=p.stem,
                              split=sa, comp=comp, dataset="ffpp"))

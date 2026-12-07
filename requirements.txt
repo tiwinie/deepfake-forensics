@@ -1,0 +1,16 @@
+numpy<2
+opencv-python
+mediapipe==0.10.14
+scikit-image
+PyWavelets
+scipy
+scikit-learn
+pandas
+joblib
+tqdm
+matplotlib
+torch
+torchvision
+timm
+gradio
+jupyter

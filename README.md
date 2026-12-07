@@ -77,6 +77,7 @@ Full output tables are in `results/`.
   evidence of better generalization.
 - **Compression:** the CNN is at chance on re-encoded c40. The classical c40 scores are higher than c23,
   which I do not read as robustness (see Limitations).
+- **Grad-CAM vs SPN anomaly map:** mean Spearman agreement was -0.16 (real) and -0.11 (fake), i.e. close to zero. The two methods  highlight largely unrelated regions, consistent with the CNN not having learned the forensic cues the handcrafted features measure. Differences this small are within noise.
 
 ## Limitations
 - **Small scale.** Each test row has about 25 videos per class. The standard error of video-level AUC is roughly
@@ -100,6 +101,8 @@ Full output tables are in `results/`.
 `python app.py` launches a local Gradio app. Upload a face photo to see the fake score, face crop, Grad-CAM,
 SPN anomaly map and FFT radial profile. It needs `efficientnet_b0_c23.pt` in the project root (not committed;
 retrain with `train_cnn.py`).
+In informal testing, the demo labeled a real webcam photo as "fake" with 100% confidence. This is a false positive, consistent with the near-chance AUC, overconfident outputs from an overfit model, and domain shift from FF++ video frames to a webcam photo. Do not rely on its scores.
+![demo](assets/demo1.jpg)
 
 ## Reproducing
 Local environment: Python 3.12 venv, `pip install -r requirements.txt`. Training and evaluation were run in a
